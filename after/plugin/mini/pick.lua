@@ -70,24 +70,7 @@ pick.setup {
 
 local project_files = function() pick.builtin.files { tool = 'git' } end
 
-local search_files = function()
-  pick.builtin.cli {
-    command = {
-      'rg',
-      '--files',
-      '--hidden',
-      '--follow',
-      '--glob',
-      '!.git/',
-      '--glob',
-      '!node_modules/',
-      '--glob',
-      '!site-packages/',
-    },
-  }
-end
-
-vim.keymap.set('n', '<leader>sf', search_files, { desc = 'Search files' })
+vim.keymap.set('n', '<leader>sf', pick.builtin.files, { desc = 'Search files' })
 vim.keymap.set('n', '<leader>sp', project_files, { desc = 'Search project git files' })
 vim.keymap.set('n', '<leader>sh', pick.builtin.help, { desc = 'Search help' })
 vim.keymap.set('n', '<leader>sg', pick.builtin.grep_live, { desc = 'Search by grep' })
