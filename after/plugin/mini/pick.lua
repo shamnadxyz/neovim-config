@@ -1,5 +1,17 @@
 local pick = require 'mini.pick'
 
+local window_config = function()
+  local height = math.floor(0.7 * vim.o.lines)
+  local width = math.floor(0.7 * vim.o.columns)
+  return {
+    anchor = 'NW',
+    height = height,
+    width = width,
+    row = math.floor(0.4 * (vim.o.lines - height)),
+    col = math.floor(0.5 * (vim.o.columns - width)),
+  }
+end
+
 pick.setup {
   delay = {
     -- Delay between forcing asynchronous behavior
@@ -53,25 +65,14 @@ pick.setup {
   source = { show = pick.default_show },
   window = {
     prompt_caret = '█',
-    config = function()
-      local height = math.floor(0.7 * vim.o.lines)
-      local width = math.floor(0.7 * vim.o.columns)
-      return {
-        anchor = 'NW',
-        height = height,
-        width = width,
-        row = math.floor(0.4 * (vim.o.lines - height)),
-        col = math.floor(0.5 * (vim.o.columns - width)),
-        border = 'rounded',
-      }
-    end,
+    config = window_config,
   },
 }
 
 local project_files = function() pick.builtin.files { tool = 'git' } end
 
 vim.keymap.set('n', '<leader>sf', pick.builtin.files, { desc = 'Search files' })
-vim.keymap.set('n', '<leader>sp', project_files, { desc = 'Search project git files' })
+vim.keymap.set('n', '<leader>pf', project_files, { desc = 'Search project files' })
 vim.keymap.set('n', '<leader>sh', pick.builtin.help, { desc = 'Search help' })
 vim.keymap.set('n', '<leader>sg', pick.builtin.grep_live, { desc = 'Search by grep' })
 vim.keymap.set('n', '<leader>sb', pick.builtin.buffers, { desc = 'Search buffers' })
