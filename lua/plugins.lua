@@ -12,10 +12,6 @@ vim.pack.add {
     version = vim.version.range '2.x',
   },
   {
-    src = 'https://github.com/MagicDuck/grug-far.nvim',
-    version = vim.version.range '1.6.x',
-  },
-  {
     src = 'https://github.com/neovim/nvim-lspconfig',
   },
   {
