@@ -33,3 +33,5 @@ vim.o.undofile = true
 vim.o.winborder = 'rounded'
 vim.o.wrap = false
 vim.o.laststatus = 3
+vim.o.pummaxwidth = 50
+vim.o.pumheight = 10
