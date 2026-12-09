@@ -127,16 +127,31 @@ local virt_text_opts = {
 
 local show_virt_text = false
 
+--- @param diagnostic? vim.Diagnostic
+--- @param bufnr integer
+local function on_jump(diagnostic, bufnr)
+  if not diagnostic then
+    return
+  end
+
+  vim.diagnostic.show(
+    diagnostic.namespace,
+    bufnr,
+    { diagnostic },
+    { virtual_lines = { current_line = true }, virtual_text = false }
+  )
+end
+
 vim.diagnostic.config({
   severity_sort = true,
   float = { border = "rounded", source = "if_many" },
   underline = { severity = vim.diagnostic.severity.ERROR },
-  update_in_insert = false,
   signs = {
     text = severity_icons,
   },
+  update_in_insert = false,
   virtual_text = show_virt_text,
-  jump = { float = true },
+  jump = { on_jump = on_jump },
 })
 
 -- Toggle virtual text
