@@ -38,6 +38,7 @@ local servers = {
   -- prismals = {},
   taplo = {},
   -- tinymist = {},
+  ruff = {},
   ty = {},
   rust_analyzer = {},
   -- svelte = {},
