@@ -2,9 +2,7 @@ vim.cmd 'hi clear'
 vim.cmd 'syntax reset'
 vim.g.colors_name = 'minimal'
 
-local function hl(group, opts)
-  vim.api.nvim_set_hl(0, group, opts)
-end
+local function hl(group, opts) vim.api.nvim_set_hl(0, group, opts) end
 
 -- Color Palette
 local dark_blue = '#00324f'

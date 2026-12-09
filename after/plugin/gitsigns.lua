@@ -6,9 +6,7 @@ gitsigns.setup {
 
     vim.keymap.set('n', '<leader>hs', gitsigns.stage_hunk, { buffer = bufnr, desc = 'Stage hunk' })
 
-    vim.keymap.set('n', '<leader>hb', function()
-      gitsigns.blame { full = true }
-    end, { buffer = bufnr, desc = 'Blame' })
+    vim.keymap.set('n', '<leader>hb', function() gitsigns.blame { full = true } end, { buffer = bufnr, desc = 'Blame' })
 
     vim.keymap.set('n', '<leader>hd', gitsigns.diffthis, { buffer = bufnr, desc = 'Diff current buffer' })
 

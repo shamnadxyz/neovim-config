@@ -12,9 +12,7 @@ cmp.setup {
 
   completion = {
     menu = {
-      auto_show = function()
-        return show_completion
-      end,
+      auto_show = function() return show_completion end,
       border = '',
     },
     accept = { auto_brackets = { enabled = false } },
@@ -47,6 +45,9 @@ cmp.setup {
   fuzzy = { implementation = 'prefer_rust_with_warning' },
 }
 
-vim.keymap.set('n', '<leader>tc', function()
-  show_completion = not show_completion
-end, { desc = 'Toggle completion auto show' })
+vim.keymap.set(
+  'n',
+  '<leader>tc',
+  function() show_completion = not show_completion end,
+  { desc = 'Toggle completion auto show' }
+)

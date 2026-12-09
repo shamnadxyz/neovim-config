@@ -1,7 +1,6 @@
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
   callback = function(event)
-
     vim.keymap.set('n', 'grn', vim.lsp.buf.rename, { buffer = event.buf, desc = 'Rename' })
     vim.keymap.set({ 'n', 'x' }, 'gra', vim.lsp.buf.code_action, { buffer = event.buf, desc = 'Code actions' })
     vim.keymap.set('n', 'grr', vim.lsp.buf.references, { buffer = event.buf, desc = 'References' })
@@ -15,9 +14,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local client = vim.lsp.get_client_by_id(event.data.client_id)
 
     if client and client:supports_method 'textDocument/inlayHint' then
-      vim.keymap.set('n', '<leader>th', function()
-        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }, { bufnr = event.buf })
-      end, { buffer = event.buf, desc = 'Toggle inlay hints' })
+      vim.keymap.set(
+        'n',
+        '<leader>th',
+        function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }) end,
+        { buffer = event.buf, desc = 'Toggle inlay hints' }
+      )
     end
   end,
 })
