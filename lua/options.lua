@@ -4,7 +4,6 @@ vim.o.autoindent = true
 vim.o.backup = false
 vim.o.breakindent = true
 vim.o.breakindentopt = "list:-1"
-vim.o.colorcolumn = "+1"
 vim.o.confirm = true
 vim.o.cursorline = true
 vim.o.expandtab = true
