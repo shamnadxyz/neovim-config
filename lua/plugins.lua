@@ -15,16 +15,10 @@ vim.pack.add {
     src = 'https://github.com/neovim/nvim-lspconfig',
   },
   {
-    src = 'https://github.com/nvim-lua/plenary.nvim',
-  },
-  {
     src = 'https://github.com/sindrets/diffview.nvim',
   },
   {
     src = 'https://github.com/NeogitOrg/neogit',
-  },
-  {
-    src = 'https://github.com/mfussenegger/nvim-lint',
   },
   {
     src = 'https://github.com/nvim-treesitter/nvim-treesitter',
