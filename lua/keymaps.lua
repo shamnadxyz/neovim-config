@@ -2,12 +2,12 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
 vim.keymap.set('n', '<leader>e', function()
-  if vim.bo.filetype == 'netrw' then
-    pcall(vim.cmd 'Rexplore')
+  if vim.bo.filetype == 'directory' then
+    return '<c-^>'
   else
-    vim.cmd 'Explore'
+    return '<Plug>(nvim-dir-up)'
   end
-end, { desc = 'Toggle explorer' })
+end, { desc = 'Toggle directory explorer', expr = true })
 
 -- Center cursor
 vim.keymap.set('n', '<C-d>', '<C-d>zz')
