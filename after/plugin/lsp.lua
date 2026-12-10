@@ -28,6 +28,7 @@ local servers = {
   clangd = {},
   markdown_oxide = {},
   ruff = {},
+  ty = {},
   rust_analyzer = {},
   svelte = {},
   ts_ls = {},
