@@ -18,10 +18,10 @@ local dark_yellow = '#725921'
 local light_blue = '#a1d6fd'
 local light_cyan = '#90dfe3'
 local light_grey1 = '#edeff6'
-local light_grey2 = '#dbe3f1'
-local light_grey3 = '#c4c6cd'
-local light_grey4 = '#9b9ea4'
-local light_green = '#b0ddb0'
+local light_grey2 = '#c8d8ea'
+local light_grey3 = '#c0c6de'
+local light_grey4 = '#a0a0bf'
+local light_green = '#a0dfc0'
 local light_magenta = '#e9beeb'
 local light_red = '#febbba'
 local light_yellow = '#d6d297'
@@ -88,6 +88,7 @@ hl('Statement', { fg = light_grey2, bold = true })
 hl('Special', { fg = light_blue })
 hl('Error', { fg = light_grey1, bg = dark_red })
 hl('Todo', { fg = light_grey2, bold = true })
+hl('@variable', { link = 'Normal' })
 
 -- LSP
 hl('LspInlayHint', { fg = light_grey4 })
