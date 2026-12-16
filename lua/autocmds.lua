@@ -2,17 +2,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
-  end,
-})
-
-vim.api.nvim_create_autocmd({ 'FocusGained', 'TermClose', 'TermLeave' }, {
-  desc = 'Check for file changes when gaining focus or leaving terminal',
-  group = vim.api.nvim_create_augroup('checktime', { clear = true }),
-  callback = function()
-    if vim.o.buftype ~= 'nofile' then
-      vim.cmd 'checktime'
-    end
+    vim.hl.hl_op { higroup = 'Visual' }
   end,
 })
 
