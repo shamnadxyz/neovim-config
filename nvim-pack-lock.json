@@ -14,11 +14,6 @@
       "rev": "4516612fe98ff56ae0415a259ff6361a89419b0a",
       "src": "https://github.com/sindrets/diffview.nvim"
     },
-    "gitsigns.nvim": {
-      "rev": "a462f416e2ce4744531c6256252dee99a7d34a83",
-      "src": "https://github.com/lewis6991/gitsigns.nvim",
-      "version": "2.0.0 - 3.0.0"
-    },
     "mini.nvim": {
       "rev": "040748f045a874174257a79a5cb3ac3e4d74e3bf",
       "src": "https://github.com/nvim-mini/mini.nvim"

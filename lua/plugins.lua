@@ -8,10 +8,6 @@ vim.pack.add {
     version = vim.version.range '9.x',
   },
   {
-    src = 'https://github.com/lewis6991/gitsigns.nvim',
-    version = vim.version.range '2.x',
-  },
-  {
     src = 'https://github.com/neovim/nvim-lspconfig',
   },
   {
