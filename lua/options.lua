@@ -22,7 +22,6 @@ vim.o.mouse = "a"
 vim.o.number = true
 vim.o.pumheight = 10
 vim.o.relativenumber = true
-vim.o.ruler = false
 vim.o.scrolloff = 10
 vim.o.shiftwidth = 2
 vim.o.showmode = false
